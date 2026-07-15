@@ -33,14 +33,16 @@ Build AI systems that solve 5-option multiple choice questions (MCQs) by predict
 ```
 project/
 ├── notebooks/
-│   ├── milestone1_eda_baseline.py    # EDA + dummy submission
-│   ├── milestone2_lstm.ipynb         # LSTM training notebook
-│   └── milestone3_transformers.ipynb # BERT + DeBERTa notebook
+│   ├── milestone1.ipynb    # EDA + dummy submission
+│   ├── milestone2.ipynb    # cross and bi encoders training notebook
+│   └── milestone3.ipynb    # RAG notebook
 │
-├── scripts/
-│   ├── train_lstm_scratch.py   # Model 1: Bi-LSTM from scratch
-│   ├── train_bert.py           # Model 2: BERT fine-tuned
-│   └── train_deberta.py        # Model 3: DeBERTa-v3
+├── milestones/
+│   ├── milestone1_solutions.ipynb   # Solutions File for Milestone 1 problems
+│   ├── milestone2_solutions.ipynb   # Solutions File for Milestone 2 problems
+│   ├── milestone3_solutions.ipynb   # Solutions File for Milestone 3 problems
+│   ├── milestone4_solutions.ipynb   # Solutions File for Milestone 4 problems
+│   └── milestone5_solutions.ipynb   # Solutions File for Milestone 5 problems
 │
 ├── data/                       # Not committed (add to .gitignore)
 │
@@ -51,6 +53,7 @@ project/
 │   ├── milestone2-report.pdf
 │   └── milestone3-report.pdf
 │
+├── utils/                      #Util Functions
 ├── requirements.txt
 └── README.md
 ```
@@ -91,9 +94,13 @@ All runs tracked on Weights & Biases: `21f1001234-t22026`
 
 | Run Name | Model | Val MAP@3 |
 |----------|-------|-----------|
-| bilstm-from-scratch | Bi-LSTM | TBD |
-| bert-base-finetuned | BERT    | TBD |
-| deberta-v3-base     | DeBERTa | TBD |
+| tfidf Baseline | tfidf-cosine_sim | 0.28 |
+| Word2Vec Baseline | tfidf-cosine_sim    | 0.31 |
+| M2A-sentence-transformer-biencoder | all-MiniLM-L6-v2 | 0.42 |
+| M2B-biencoder-crossencoder-reranker | cross-encoder/ms-marco-MiniLM-L-6-v2 | 0.46 |
+| M3-RAG-pipeline-faiss | RAG (all-MiniLM-L6-v2) | 0.99 |
+
+ 
 
 ---
 
@@ -102,6 +109,25 @@ All runs tracked on Weights & Biases: `21f1001234-t22026`
 ```
 main              ← stable, always working
 ├── milestone-1   ← EDA, baseline submission
-├── milestone-2   ← LSTM from scratch + BERT
-└── milestone-3   ← DeBERTa + WandB comparisons
+├── milestone-2   ← BERT, bi-encoder, cross-encoder
+|── milestone-3   ← RAG (all-MiniLM-L6-v2)
+└── milestone-4   ← LoRA Finetune RAG
+```
+
+---
+
+## Git Commands
+```bash
+git checkout -b branch
+
+git add .
+
+git commit -m "Milestone ....."
+
+git push origin branch
+
+git checkout main
+
+git merge branch
+
 ```
