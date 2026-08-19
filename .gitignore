@@ -1,0 +1,83 @@
+# ==========================================
+# Python Bytecode & Cache Files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.ruff_cache/
+*.pytest_cache/
+.mypy_cache/
+
+# ==========================================
+# Virtual Environments (Local dependencies)
+# ==========================================
+venv/
+.venv/
+env/
+.env/
+ENV/
+lib/
+lib64/
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+secrets.toml
+
+# ==========================================
+# Distribution, Packaging, and Builds
+# ==========================================
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==========================================
+# Testing, Coverage, and CI/CD
+# ==========================================
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# ==========================================
+# Databases (e.g., local development DBs)
+# ==========================================
+*.db
+*.sqlite3
+
+# ==========================================
+# Jupyter Notebook Checkpoints
+# ==========================================
+.ipynb_checkpoints
+
+# ==========================================
+# IDEs and Text Editors (Optional but recommended)
+# ==========================================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

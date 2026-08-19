@@ -1,4 +1,9 @@
+import numpy as np
+import pandas as pd
+import re
+
 def clean_text(text):
+    text = str(text).lower()
     text = re.sub(r'\s+', ' ', text)    #Removing unneccesory spaces
     text = text.strip()     #removing leading spaces
     return text
